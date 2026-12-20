@@ -5,6 +5,10 @@ pretty_name: ICE facility, office and jurisdiction references
 
 # ICE facility, office and jurisdiction references
 
+> Historical record: this proposed card described the November 3, 2026 release
+> (878 facilities, 4,410 rows). Since December 20, 2026 the published Hugging Face
+> card is rendered from `card.yaml` by datapond-build at publish time.
+
 Frozen Datapond snapshot: 4 data tables, 4,410 stored source rows,
 26,226,688 bytes. The catalog identifier requires separate registry integration.
 Row totals mix table units and are not unique people, events or places.

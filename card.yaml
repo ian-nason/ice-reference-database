@@ -1,0 +1,50 @@
+repo: Nason/ice-reference-database
+file: ice-reference.duckdb
+pretty_name: ICE facility, office and jurisdiction references
+license: cc0-1.0
+tags: [immigration, ice, detention, enforcement, geography, public-data, duckdb]
+size_category: 1K<n<10K
+alias: db
+intro: |
+  Directories of detention facilities and immigration-enforcement offices, plus ERO
+  areas of responsibility (AORs) and county assignments, assembled by the
+  [Deportation Data Project](https://deportationdata.org/data/processed/ice.html).
+  Use them to locate listed facilities and offices or attach documented ERO
+  jurisdictions to county data. The four tables contain 881 facility records,
+  275 office records, 26 AOR records and 3,231 county assignments. They combine
+  source vintages and are not a historical panel; the geography tables include a
+  nongeographic headquarters placeholder. Row totals mix table units and are not
+  unique people, events or places.
+quick_start_sql: |
+  SELECT state, count(*) AS facilities
+  FROM db.facilities
+  GROUP BY state ORDER BY facilities DESC, state LIMIT 5;
+footer: |
+  ## Scope and interpretation
+
+  Facility scope starts with locations used since January 2025 plus newly listed
+  sites; it is not a complete historical directory. Source observation vintages vary.
+  The pinned facility repository commit is December 18, 2026 (retrieved
+  December 20, 2026; facilities-latest.parquet last changed December 9, 2026 and
+  incorporates ICE website listings through December 9, 2026). The office repository
+  data commit is April 21, 2026; the source office lists are described as
+  September 2025 and county geometry derives from Census 2024 boundaries. Neither
+  commit date is a universal observation date.
+
+  The facility table preserves four NULL detention_facility_code values and 75
+  missing coordinate pairs. Use `_source_row` as a pinned-file row reference, not a
+  cross-release entity key. Preserve leading zeros in ZIP/FIPS/GEOID. Office names
+  alone are not unique; the `(agency, office_type, office_name, address_full)`
+  combination is unique. The office directory includes ERO, HSI and other agencies;
+  only the AOR and county-AOR tables describe ERO jurisdictions. AOR and county-AOR
+  geometry is retained as WKB (`geometry_wkb`) with NAD83 EPSG:4269 metadata in
+  `_geometry_metadata`; each geography table keeps one nongeographic HQ placeholder
+  with an empty MULTIPOLYGON. Facility codes need release/year coverage checks
+  before LEFT JOINs to detention events; office-name variants require an explicit
+  reviewed crosswalk.
+
+  Source: Deportation Data Project (public records and FOIA), CC0-1.0 data. Every
+  source byte hash, immutable URL and repository commit is in `source-lock.json`;
+  `_provenance`, `_metadata` and `_columns` document the build. DICTIONARY.md records
+  types, exact NULL counts, units and what the dates mean. Build pipeline,
+  documentation and validation: https://github.com/ian-nason/ice-reference-database

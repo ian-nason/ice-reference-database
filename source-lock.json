@@ -3,9 +3,9 @@
   "data_license": "CC0-1.0",
   "downloads": [
     {
-      "url": "https://github.com/deportationdata/ice-detention-facilities/raw/a311796374555f100435ae7578cac2a945eea5b1/data/facilities-latest.parquet",
-      "bytes": 116979,
-      "sha256": "cce1c18e657af4fdfe99650fbe7925f02b435e4e08457e1b51f1741c641dfb3a",
+      "url": "https://github.com/deportationdata/ice-detention-facilities/raw/fbf77bccb938f49041697e1c0fe207e29a663ee3/data/facilities-latest.parquet",
+      "bytes": 117367,
+      "sha256": "f4fc9f0d713cdc5191247dfa8697113983528648eaa2fc6feffef81a38dabce2",
       "local_path": "sources/facilities-latest.parquet"
     },
     {
@@ -30,18 +30,18 @@
   "tables": [
     {
       "table": "facilities",
-      "rows": 878,
+      "rows": 881,
       "file": "facilities-latest.parquet",
       "local_path": "sources/facilities-latest.parquet",
-      "bytes": 116979,
-      "sha256": "cce1c18e657af4fdfe99650fbe7925f02b435e4e08457e1b51f1741c641dfb3a",
+      "bytes": 117367,
+      "sha256": "f4fc9f0d713cdc5191247dfa8697113983528648eaa2fc6feffef81a38dabce2",
       "source": {
         "repo": "deportationdata/ice-detention-facilities",
-        "commit": "a311796374555f100435ae7578cac2a945eea5b1",
+        "commit": "fbf77bccb938f49041697e1c0fe207e29a663ee3",
         "path": "data/facilities-latest.parquet",
-        "url": "https://github.com/deportationdata/ice-detention-facilities/raw/a311796374555f100435ae7578cac2a945eea5b1/data/facilities-latest.parquet",
-        "bytes": 116979,
-        "sha256": "cce1c18e657af4fdfe99650fbe7925f02b435e4e08457e1b51f1741c641dfb3a",
+        "url": "https://github.com/deportationdata/ice-detention-facilities/raw/fbf77bccb938f49041697e1c0fe207e29a663ee3/data/facilities-latest.parquet",
+        "bytes": 117367,
+        "sha256": "f4fc9f0d713cdc5191247dfa8697113983528648eaa2fc6feffef81a38dabce2",
         "data_license": "CC0-1.0",
         "hash_verified": true
       },

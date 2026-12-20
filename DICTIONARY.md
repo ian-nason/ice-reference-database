@@ -11,17 +11,17 @@ Candidate key: No asserted natural key; preserve _source_row.
 | Field | SQL type | NULL rows | Meaning |
 |---|---|---:|---|
 | `_source_row` | BIGINT | 0 | Ordinal in the pinned source member; not a cross-release entity key. |
-| `detention_facility_code` | VARCHAR | 1 | ICE facility code; one source NULL is retained. |
+| `detention_facility_code` | VARCHAR | 4 | ICE facility code; four source NULLs are retained. |
 | `name` | VARCHAR | 0 | Facility name reported by the source; names are not stable facility identifiers. |
 | `address` | VARCHAR | 73 | Institutional street address as recorded by the source. |
 | `city` | VARCHAR | 73 | City label associated with the reported address. |
 | `county` | VARCHAR | 76 | County containing the geocoded facility, where identified. |
 | `county_fips_code` | VARCHAR | 76 | County geographic identifier retained as text; missing geography is preserved. |
-| `core_based_statistical_area` | VARCHAR | 166 | Core-based statistical area name assigned to the facility location. |
-| `core_based_statistical_area_code` | VARCHAR | 166 | Text identifier of the assigned core-based statistical area. |
-| `core_based_statistical_area_type` | VARCHAR | 166 | Source designation of metropolitan or micropolitan area type. |
-| `combined_statistical_area` | VARCHAR | 356 | Combined statistical area name assigned to the facility location. |
-| `combined_statistical_area_code` | VARCHAR | 356 | Text identifier of the assigned combined statistical area. |
+| `core_based_statistical_area` | VARCHAR | 168 | Core-based statistical area name assigned to the facility location. |
+| `core_based_statistical_area_code` | VARCHAR | 168 | Text identifier of the assigned core-based statistical area. |
+| `core_based_statistical_area_type` | VARCHAR | 168 | Source designation of metropolitan or micropolitan area type. |
+| `combined_statistical_area` | VARCHAR | 358 | Combined statistical area name assigned to the facility location. |
+| `combined_statistical_area_code` | VARCHAR | 358 | Text identifier of the assigned combined statistical area. |
 | `state` | VARCHAR | 0 | State or territory label associated with the source location. |
 | `state_fips_code` | VARCHAR | 76 | State FIPS identifier retained as text; do not coerce leading zeros away. |
 | `zip` | VARCHAR | 73 | Postal ZIP code retained as text, preserving leading zeros. |

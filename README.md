@@ -1,6 +1,6 @@
 # ICE facility, office and jurisdiction references
 
-Directories of detention facilities and immigration-enforcement offices, plus ERO areas of responsibility (AORs) and county assignments, assembled by the Deportation Data Project. Use them to locate listed facilities and offices or attach documented ERO jurisdictions to county data. The four tables contain 878 facility records, 275 office records, 26 AOR records and 3,231 county assignments. They combine source vintages and are not a historical panel; the geography tables include a nongeographic headquarters placeholder.
+Directories of detention facilities and immigration-enforcement offices, plus ERO areas of responsibility (AORs) and county assignments, assembled by the Deportation Data Project. Use them to locate listed facilities and offices or attach documented ERO jurisdictions to county data. The four tables contain 881 facility records, 275 office records, 26 AOR records and 3,231 county assignments. They combine source vintages and are not a historical panel; the geography tables include a nongeographic headquarters placeholder.
 
 ## Start querying
 
@@ -42,20 +42,20 @@ Queries run on your computer and read the byte ranges they need. A small result 
 
 ## Tables, fields and joins
 
-Frozen Datapond snapshot: 4 data tables, 4,410 stored source rows.
+Frozen Datapond snapshot: 4 data tables, 4,413 stored source rows.
 The dataset identifier is available in the live Datapond catalog.
 Row totals mix table units and are not unique people, events or places.
 
 | Table | Rows | Unit | What the dates mean |
 |---|---:|---|---|
-| `facilities` | 878 | One detention-facility directory record; not a detention event or historical facility panel | reference snapshot, not historical panel |
+| `facilities` | 881 | One detention-facility directory record; not a detention event or historical facility panel | reference snapshot, not historical panel |
 | `offices` | 275 | One office directory record across ERO, HSI and other listed agencies; not an ERO-only jurisdiction | reference snapshot, not historical panel |
 | `aor` | 26 | One ERO area-of-responsibility record; 25 geographic areas plus one nongeographic HQ placeholder | reference snapshot, not historical panel |
 | `county_aor` | 3,231 | One county-to-ERO-area assignment record; 3,230 county records plus one nongeographic HQ placeholder | reference snapshot, not historical panel |
 
-See the [data dictionary](https://huggingface.co/datasets/Nason/ice-reference-database/resolve/301dc3e65fb5115afaf633121fe8ea56cddf56e4/DICTIONARY.md) for column definitions.
+See the [data dictionary](https://huggingface.co/datasets/Nason/ice-reference-database/resolve/ec3c83e296543f3a013555d505bb576b1685de43/DICTIONARY.md) for column definitions.
 
-The facility table preserves one NULL detention_facility_code and 75 missing coordinate pairs. Use _source_row as a pinned-file row reference, not a cross-release entity key. Preserve leading zeros in ZIP/FIPS/GEOID. Office fields are office_type, latitude and longitude; six obsolete population-summary fields from older facility documentation are absent from this payload.
+The facility table preserves four NULL detention_facility_code values and 75 missing coordinate pairs. Use _source_row as a pinned-file row reference, not a cross-release entity key. Preserve leading zeros in ZIP/FIPS/GEOID. Office fields are office_type, latitude and longitude; six obsolete population-summary fields from older facility documentation are absent from this payload.
 
 Office names alone are not unique; the current `(agency, office_type, office_name, address_full)` combination is unique. Each geography table has one empty MULTIPOLYGON for HQ and no SQL-NULL geometry.
 
@@ -69,7 +69,7 @@ Original source flags and text are not coerced into new numeric categories.
 
 ## Scope and interpretation
 
-Facility scope starts with locations used since January 2025 plus newly listed sites; it is not a complete historical directory. Source observation vintages vary. The facility repository commit is October 20, 2026, and the office repository commit is April 21, 2026. Neither is a universal observation date.
+Facility scope starts with locations used since January 2025 plus newly listed sites; it is not a complete historical directory. Source observation vintages vary. The facility repository commit is December 18, 2026, retrieved December 20, 2026; its facilities-latest.parquet last changed December 9, 2026 and incorporates ICE website listings through December 9, 2026 (a December 15, 2026 website snapshot exists upstream as a separate file and is not yet folded into facilities-latest). The office repository data commit is April 21, 2026; later office-repository commits changed tooling only, and the four pinned office/AOR data files are byte-identical at the current upstream head. Neither commit date is a universal observation date.
 
 AOR and county-AOR geometry is retained as WKB with NAD83 EPSG:4269 metadata, despite older codebook prose naming EPSG:4326. No coordinates are transformed or relabelled. Each geography table retains its nongeographic HQ placeholder; exclude it explicitly when analyzing geographic coverage. Do not silently drop source rows merely because a county or office name is NULL.
 
@@ -144,7 +144,7 @@ commit. Repository commit dates do not promise current observations or automatic
 
 Source documentation: [facilities](https://deportationdata.org/docs/ice/codebook-facilities.html) and [offices/AORs](https://deportationdata.org/docs/ice/codebook-offices.html). Actual pinned schemas and CRS override the older codebook discrepancies described above.
 
-Snapshot SHA-256 `c0c6f79bea8ad54e84c29103a7d854b68a381d931e104e2a3ccc03c1c80d70a5` (26,226,688 bytes). The registry PR pins immutable Hugging Face revisions; a later `main` may refer to a newer snapshot.
+Snapshot SHA-256 `8a66093737a7fdee5a27590401566a10c99d04455fda48d3e80d783efc2a9dad` (25,964,544 bytes); the previous release snapshot was `c0c6f79bea8ad54e84c29103a7d854b68a381d931e104e2a3ccc03c1c80d70a5` (26,226,688 bytes) at Hugging Face revision `301dc3e65fb5115afaf633121fe8ea56cddf56e4`. The registry PR pins immutable Hugging Face revisions; a later `main` may refer to a newer snapshot.
 
 ### Reproduce and refresh
 
