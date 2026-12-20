@@ -1,5 +1,31 @@
 # Validation of the local reference candidate
 
+## December 20, 2026 refresh
+
+Candidate `ice-reference.duckdb`: 25,964,544 bytes, SHA-256
+`8a66093737a7fdee5a27590401566a10c99d04455fda48d3e80d783efc2a9dad`; 4 tables,
+4,413 stored source rows. Only the facilities source was repinned
+(deportationdata/ice-detention-facilities `fbf77bc`, December 18, 2026, retrieved
+December 20, 2026; file last changed December 9, 2026). All four pinned sources
+were re-downloaded and SHA-verified; the three ice-offices files matched the
+previous release hashes byte-for-byte, and the stored `offices`, `aor` and
+`county_aor` tables are row-identical to Hugging Face revision
+`301dc3e65fb5115afaf633121fe8ea56cddf56e4` (symmetric EXCEPT ALL = 0, including
+`_source_row` and `geometry_wkb`). The facilities content diff against that
+release is exactly three added rows (Appleton MN, Henderson KY, Winton NC;
+all NULL detention_facility_code, all geocoded) and zero removed or changed
+rows, matching the upstream parquet diff; `_source_row` ordinals shift at the
+alphabetical insertion points.
+
+Eleven repository regression tests passed (`python -m unittest -v test_safety.py`,
+duckdb 1.5.5, datapond-build cee5ea7). `build_database.py --validate-only` and the
+full build both passed all source-equality, ordinal, WKB-roundtrip, coordinate and
+duplicate-key checks. The localhost smoke harness passed with Python datapond
+0.1.7 / DuckDB 2.0.1 against the new candidate (`evidence/refresh-2026-12-20/`);
+smoke expectations were updated from 878/1 to 881/4. The R client smoke was not
+re-run: Rscript is not installed in the December 20 build environment. The
+November 3, 2026 R receipt applies to the previous snapshot only.
+
 ## Current audit corrections, November 3, 2026
 
 The newly built candidate is `ice-reference.duckdb`: 26,226,688 bytes,

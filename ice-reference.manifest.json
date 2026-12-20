@@ -1,6 +1,6 @@
 {
   "dataset": "ice-reference",
-  "built_utc": "2026-11-03T01:38:54.446707+00:00",
+  "built_utc": "2026-12-20T17:22:35.320279+00:00",
   "validate_only": false,
   "config": {
     "memory_limit": "128MiB",
@@ -9,12 +9,12 @@
     "preserve_insertion_order": "true",
     "autoinstall_known_extensions": "false"
   },
-  "physical_free_before": 5213061120,
+  "physical_free_before": 907394949120,
   "reserve_bytes": 536870912,
   "working_budget_bytes": 134217728,
   "tables": {
     "facilities": {
-      "rows": 878,
+      "rows": 881,
       "schema": [
         [
           "_source_row",
@@ -187,17 +187,17 @@
       ],
       "null_counts": {
         "_source_row": 0,
-        "detention_facility_code": 1,
+        "detention_facility_code": 4,
         "name": 0,
         "address": 73,
         "city": 73,
         "county": 76,
         "county_fips_code": 76,
-        "core_based_statistical_area": 166,
-        "core_based_statistical_area_code": 166,
-        "core_based_statistical_area_type": 166,
-        "combined_statistical_area": 356,
-        "combined_statistical_area_code": 356,
+        "core_based_statistical_area": 168,
+        "core_based_statistical_area_code": 168,
+        "core_based_statistical_area_type": 168,
+        "combined_statistical_area": 358,
+        "combined_statistical_area_code": 358,
         "state": 0,
         "state_fips_code": 76,
         "zip": 73,
@@ -590,11 +590,11 @@
   "source_hashes_verified": true,
   "duckdb": "1.5.5",
   "status": "passed source-preserving ingestion; source anomalies retained for review",
-  "physical_free_after": 5186846720,
-  "database_bytes": 26226688,
-  "database_sha256": "c0c6f79bea8ad54e84c29103a7d854b68a381d931e104e2a3ccc03c1c80d70a5",
+  "physical_free_after": 907368996864,
+  "database_bytes": 25964544,
+  "database_sha256": "8a66093737a7fdee5a27590401566a10c99d04455fda48d3e80d783efc2a9dad",
   "final_budget_check": {
-    "work_bytes": 26226688,
-    "free_bytes": 5186846720
+    "work_bytes": 25964544,
+    "free_bytes": 907368996864
   }
 }
