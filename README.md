@@ -144,7 +144,7 @@ commit. Repository commit dates do not promise current observations or automatic
 
 Source documentation: [facilities](https://deportationdata.org/docs/ice/codebook-facilities.html) and [offices/AORs](https://deportationdata.org/docs/ice/codebook-offices.html). Actual pinned schemas and CRS override the older codebook discrepancies described above.
 
-Snapshot SHA-256 `8a66093737a7fdee5a27590401566a10c99d04455fda48d3e80d783efc2a9dad` (25,964,544 bytes); the previous release snapshot was `c0c6f79bea8ad54e84c29103a7d854b68a381d931e104e2a3ccc03c1c80d70a5` (26,226,688 bytes) at Hugging Face revision `301dc3e65fb5115afaf633121fe8ea56cddf56e4`. The registry PR pins immutable Hugging Face revisions; a later `main` may refer to a newer snapshot.
+Snapshot SHA-256 `8a66093737a7fdee5a27590401566a10c99d04455fda48d3e80d783efc2a9dad` (25,964,544 bytes); the previous release snapshot was `c0c6f79bea8ad54e84c29103a7d854b68a381d931e104e2a3ccc03c1c80d70a5` (26,226,688 bytes) at Hugging Face revision `301dc3e65fb5115afaf633121fe8ea56cddf56e4`. The registry pins immutable Hugging Face revisions; a later `main` may refer to a newer snapshot.
 
 ### Reproduce and refresh
 
@@ -172,6 +172,3 @@ both data and documentation. No scheduled or unattended refresh is configured.
 Validation commands: `python -m unittest -v test_safety.py` and `python run_smoke.py --python /path/to/python --rscript /path/to/Rscript --r-library /path/to/R/library`. The latter needs the released Python and R datapond packages and an already installed HTTPFS extension. It uses only localhost and this database. See VALIDATION.md for the executed versions and results.
 
 Public Datapond identifier `ice-reference` is available in the live catalog.
-The smoke scripts use an isolated localhost registry, never a global registry edit.
-
-The retained build smoke scripts use an isolated registry with the same database.
